@@ -111,6 +111,14 @@
       .sched .who { font-weight: 900; font-size: 0.94rem; margin-left: 8px; }
       .sched .note { display: block; font-size: 0.78rem; color: #b9c1e2; line-height: 1.6; }
       @media (max-width: 680px) { .featured { grid-template-columns: 1fr; } }
+      .featured-updates { grid-column: 1 / -1; border-top: 1px solid var(--line); background: var(--surface-2); padding: 18px 30px 20px; }
+      .featured-updates .fu-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.22em; color: var(--gold); }
+      .fu-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 26px; }
+      .fu-list li { font-size: 0.8rem; color: var(--ink-soft); line-height: 1.6; }
+      .fu-list .fu-date { display: block; font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 0.95rem; color: var(--gold); letter-spacing: 0.05em; }
+      .fu-list a { color: var(--ink); font-weight: 700; text-decoration: none; }
+      .fu-list a:hover { color: var(--wine); text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 680px) { .fu-list { grid-template-columns: 1fr; } .featured-updates { padding: 18px 22px 20px; } }
 
       /* ============ Characters : Lamis featured, others supporting ============ */
       .member { display: block; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); transition: border-color 0.18s ease, box-shadow 0.18s ease; }
@@ -217,20 +225,6 @@
       @media (max-width: 680px) { .bento { grid-template-columns: 1fr 1fr; } .tile-patreon { grid-column: span 2; grid-row: auto; min-height: 0; } .tile-x { grid-column: span 2; } }
       @media (max-width: 420px) { .bento { grid-template-columns: 1fr; } .tile-patreon, .tile-x, .tile-wide { grid-column: span 1; } }
 
-      /* ============ News : compact timeline ============ */
-      .news-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 8px 22px; }
-      .news { list-style: none; margin: 0; padding: 0; }
-      .news-item { display: flex; gap: 16px; padding: 15px 0; }
-      .news-item + .news-item { border-top: 1px solid var(--line); }
-      .news-date { flex: none; width: 84px; font-family: "Cormorant Garamond", serif; font-size: 0.98rem; font-weight: 600; color: var(--gold); line-height: 1.5; padding-top: 1px; }
-      .news-body { flex: 1; min-width: 0; }
-      .news-tag { display: inline-block; font-size: 0.62rem; font-weight: 900; letter-spacing: 0.1em; color: var(--wine); background: var(--wine-soft); border-radius: 999px; padding: 1px 9px; line-height: 1.7; vertical-align: 2px; margin-right: 7px; }
-      .news-title { font-size: 0.92rem; font-weight: 900; line-height: 1.6; margin: 0; }
-      .news-title a { color: var(--ink); text-decoration: none; }
-      .news-title a:hover { color: var(--wine); text-decoration: underline; text-underline-offset: 3px; }
-      .news-desc { margin: 3px 0 0; font-size: 0.82rem; color: var(--ink-soft); line-height: 1.65; }
-      @media (max-width: 420px) { .news-item { flex-direction: column; gap: 3px; } .news-date { width: auto; } .news-card { padding: 8px 18px; } }
-
       /* ============ Footer ============ */
       footer { margin-top: 72px; text-align: center; }
       footer .rule { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 auto 22px; max-width: 320px; color: var(--gold); }
@@ -319,6 +313,14 @@
             <li><span class="d">12/26</span><span class="who">4冊セット</span><span class="note">四人分をまとめたセットも同日公開予定</span></li>
           </ul>
         </aside>
+        <div class="featured-updates">
+          <span class="fu-label">UPDATES</span>
+          <ul class="fu-list">
+            <li><span class="fu-date">2026.12.08</span><a href="https://lamis.booth.pm/items/9216660" target="_blank" rel="noopener">写真集『OFF DUTY』</a>がBOOTHで発売。お試し価格 ¥100（JPY）で公開中です。</li>
+            <li><span class="fu-date">2026.12</span>クリスマス・サンタ写真集を順次公開予定。四人分をまとめた4冊セットも12/26に公開予定です。</li>
+            <li><span class="fu-date">2026.12</span><a href="https://www.tiktok.com/@lamis.aiart" target="_blank" rel="noopener">TikTok公式アカウント</a>（@lamis.aiart）を開設しました。</li>
+          </ul>
+        </div>
       </section>
 
       <!-- ================= CHARACTERS ================= -->
@@ -435,37 +437,6 @@
             <span class="t-handle">@lamisaiart.bsky.social ›</span>
           </a>
         </nav>
-      </section>
-
-      <!-- ================= NEWS ================= -->
-      <section class="sec" id="news">
-        <div class="sec-kicker"><span class="en-label">News</span></div>
-        <h2>お知らせ</h2>
-        <div class="news-card">
-          <ul class="news">
-            <li class="news-item">
-              <div class="news-date">2026.12.08</div>
-              <div class="news-body">
-                <p class="news-title"><span class="news-tag">BOOTH</span><a href="https://lamis.booth.pm/items/9216660" target="_blank" rel="noopener">写真集『LAMIS PORTRAITS 01 — OFF DUTY』発売</a></p>
-                <p class="news-desc">初のデジタル写真集がBOOTHに登場しました。お試し価格 ¥100（JPY） で公開中です。</p>
-              </div>
-            </li>
-            <li class="news-item">
-              <div class="news-date">2026.12</div>
-              <div class="news-body">
-                <p class="news-title"><span class="news-tag">写真集</span>クリスマス・サンタ写真集を順次公開予定</p>
-                <p class="news-desc">12/21 美々、12/23 アリア、12/25 ラミス、12/26 セリナを順次公開。四人分をまとめた4冊セットも12/26に公開予定です。</p>
-              </div>
-            </li>
-            <li class="news-item">
-              <div class="news-date">2026.12</div>
-              <div class="news-body">
-                <p class="news-title"><span class="news-tag">TikTok</span><a href="https://www.tiktok.com/@lamis.aiart" target="_blank" rel="noopener">TikTok公式アカウントを開設しました</a></p>
-                <p class="news-desc">短い動画で四人の世界をお届けします。アカウントは @lamis.aiart です。</p>
-              </div>
-            </li>
-          </ul>
-        </div>
       </section>
 
 <!-- ================= PATREON : メンバー向け作品の案内 ================= -->
